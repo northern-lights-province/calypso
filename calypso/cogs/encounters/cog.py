@@ -107,8 +107,10 @@ class Encounters(commands.Cog):
                         name="Underdark Transport",
                         value=(
                             "Following the winding tunnels, you find a passageway to the **City of Lights**. After"
-                            " resolving the encounter, you may spend a travel token to exit to the city or to roll a"
-                            " new encounter and follow a different tunnel."
+                            " resolving the encounter, you may spend a travel token to:\n"
+                            "- Stay in the Underdark\n"
+                            "- Exit to the above listed channel\n"
+                            "- Exit to the one of the pinned channels"
                         ),
                     )
                 )
@@ -129,8 +131,10 @@ class Encounters(commands.Cog):
                         value=(
                             f"Following the winding tunnels, you find a passageway to the **{random_echannel.name}**"
                             f" (<#{random_echannel.channel_id}>; added {random_echannel.enc_table_name} {weights})."
-                            " After resolving the encounter, you may spend a travel token to exit here or to roll a"
-                            " new encounter and follow a different tunnel."
+                            " After resolving the encounter, you may spend a travel token to:\n"
+                            "- Stay in the Underdark\n"
+                            "- Exit to the above listed channel\n"
+                            "- Exit to the one of the pinned channels"
                         ),
                     )
                 )
