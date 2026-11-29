@@ -201,13 +201,19 @@ class CommunityGoals(commands.Cog):
         # leaderboard
         async with db.async_session() as session:
             contributions = await queries.get_cg_contribution_leaderboard_all(session)
-        leaderboard = ""
+        leaderboard = f"**All CG Leaderboard**\n"
         if contributions:
             top_3_emoji = ("\U0001f947", "\U0001f948", "\U0001f949")  # first_place - third_place
             gen = (f"[{i}]" for i in itertools.count(4))
             for emoji, (user_id, amount_cp) in zip(itertools.chain(top_3_emoji, gen), contributions):
-                leaderboard += f"{emoji} <@{user_id}> - {amount_cp / 100 :.2f} gp\n"
-        await inter.send(f"**All CG Leaderboard**\n{leaderboard}", allowed_mentions=disnake.AllowedMentions.none())
+                line = f"{emoji} <@{user_id}> - {amount_cp / 100 :.2f} gp\n"
+                if len(leaderboard) + len(line) > 2000:
+                    await inter.send(leaderboard, allowed_mentions=disnake.AllowedMentions.none())
+                    leaderboard = ""
+                leaderboard += line
+            await inter.send(leaderboard, allowed_mentions=disnake.AllowedMentions.none())
+        else:
+            await inter.send("There have been no contributions to any community goal yet.")
 
     # ==== admin commands ====
     @commands.slash_command(name="cg", description="Manage community goals", guild_ids=[constants.GUILD_ID])
