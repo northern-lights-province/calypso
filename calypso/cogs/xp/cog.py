@@ -136,7 +136,10 @@ class XPTracking(commands.Cog):
 
         embed.add_field(name="Total XP", value=str(xp))
         embed.add_field(name="Level", value=str(utils.level_from_xp(xp)))
-        embed.add_field(name="Progress", value=utils.progress_to_next_level(xp))
+        progress = utils.progress_to_next_level(xp)
+        if not isinstance(progress, str):
+            progress = f"{progress[0]} / {progress[1]} ({int((progress[0] / progress[1]) * 100)}%)"
+        embed.add_field(name="Progress", value=progress)
         await inter.send(embed=embed)
 
     # ==== admin config commands ====
